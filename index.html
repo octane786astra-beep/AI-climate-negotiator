@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Micro-Climate Negotiator – AI-powered environmental intelligence platform that monitors, reasons, and optimizes indoor comfort while reducing energy consumption." />
+  <title>Micro-Climate Negotiator – Intelligent Comfort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  LANDING PAGE                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="landing-page">
+
+  <!-- NAV -->
+  <nav class="nav-glass" id="main-nav">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0A84FF" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#0A84FF"/></svg>
+        </div>
+        <div>
+          <div class="logo-title">MICRO-CLIMATE</div>
+          <div class="logo-sub">NEGOTIATOR</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#landing-page" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Contact</a>
+      </div>
+      <button class="btn-primary" id="open-dashboard-btn" onclick="openDashboard()">Open Dashboard →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-img-bg" id="hero-bg"></div>
+
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <span class="badge-dot pulse-dot"></span>
+          AI-POWERED, HUMAN-FOCUSED.
+        </div>
+        <h1 class="hero-headline">
+          Intelligent <span class="accent-blue">Comfort.</span><br/>
+          Smarter <span class="accent-blue">Energy.</span>
+        </h1>
+        <p class="hero-body">
+          Micro-Climate Negotiator uses on-device AI to understand your environment, learn your preferences, and automatically optimize comfort while reducing unnecessary energy usage.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary hero-cta" onclick="openDashboard()">Open Live Dashboard →</button>
+          <button class="btn-ghost" id="how-it-works-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg>
+            See How It Works
+          </button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <!-- Floating dashboard preview cards -->
+        <div class="hero-preview-stack">
+          <div class="preview-card comfort-card float-card-1">
+            <div class="preview-card-header">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.5 4.5h4.5l-3.6 2.7 1.4 4.3L12 12l-3.8 2.5 1.4-4.3L6 7.5h4.5z" fill="#0A84FF"/></svg>
+              <span>Comfort Score</span>
+              <span class="more-dots">···</span>
+            </div>
+            <div class="comfort-gauge-wrap">
+              <svg class="comfort-gauge" viewBox="0 0 120 120" width="120" height="120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E5E5EA" stroke-width="8"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#30D158" stroke-width="8"
+                  stroke-dasharray="314.16" stroke-dashoffset="56.55"
+                  stroke-linecap="round" transform="rotate(-90 60 60)"
+                  id="comfort-arc"/>
+                <text x="60" y="56" text-anchor="middle" class="gauge-number" id="gauge-number">82</text>
+                <text x="60" y="72" text-anchor="middle" class="gauge-sub">/100</text>
+                <text x="60" y="90" text-anchor="middle" class="gauge-label" id="gauge-label">Optimal</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="preview-card status-card float-card-2">
+            <div class="preview-card-header">
+              <div class="status-icon-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="#5E5CE6"/></svg>
+              </div>
+              <span>AI Status</span>
+            </div>
+            <div class="status-row">
+              <span class="status-dot green"></span>
+              <span class="status-main">System Active</span>
+            </div>
+            <div class="status-sub">All systems operational</div>
+          </div>
+
+          <div class="preview-card energy-card float-card-3">
+            <div class="preview-card-header">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#30D158"/></svg>
+              <span>Energy Saved Today</span>
+            </div>
+            <div class="energy-value" id="energy-value">1.42 kWh</div>
+            <div class="energy-delta">↑ 23% vs yesterday</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features-strip" id="features">
+    <div class="features-inner">
+      <div class="feature-pill" id="feat-1">
+        <div class="feat-icon blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0A84FF" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">AI Reasoning</div>
+          <div class="feat-desc">Context-aware decisions powered by Gemma AI.</div>
+        </div>
+      </div>
+      <div class="feat-divider"></div>
+      <div class="feature-pill" id="feat-2">
+        <div class="feat-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#30D158" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">Energy Optimization</div>
+          <div class="feat-desc">Reduces waste by learning your comfort patterns.</div>
+        </div>
+      </div>
+      <div class="feat-divider"></div>
+      <div class="feature-pill" id="feat-3">
+        <div class="feat-icon purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="#5E5CE6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">Real-Time Monitoring</div>
+          <div class="feat-desc">Live sensor data and environmental insights.</div>
+        </div>
+      </div>
+      <div class="feat-divider"></div>
+      <div class="feature-pill" id="feat-4">
+        <div class="feat-icon orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#FF9F0A" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="feat-title">Natural Language</div>
+          <div class="feat-desc">Ask anything. Get clear, human-like explanations.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how-it-works">
+    <div class="how-inner">
+      <div class="section-eyebrow">HOW IT WORKS</div>
+      <h2 class="section-title">Three steps to perfect comfort.</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#0A84FF" stroke-width="1.5"/><path d="M8 21h8M12 17v4" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Sense</h3>
+          <p>Continuous sensor fusion captures temperature, humidity, light levels, and occupancy patterns across all zones.</p>
+        </div>
+        <div class="step-connector">
+          <svg width="40" height="2" viewBox="0 0 40 2"><line x1="0" y1="1" x2="40" y2="1" stroke="#E5E5EA" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#5E5CE6" stroke-width="1.5"/><path d="M9 9h.01M15 9h.01M9 15s1 1.5 3 1.5 3-1.5 3-1.5" stroke="#5E5CE6" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Reason</h3>
+          <p>On-device AI models analyze conditions against your comfort profile and make contextually-aware decisions in real time.</p>
+        </div>
+        <div class="step-connector">
+          <svg width="40" height="2" viewBox="0 0 40 2"><line x1="0" y1="1" x2="40" y2="1" stroke="#E5E5EA" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#30D158" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Negotiate</h3>
+          <p>Smart actuators are coordinated to achieve ideal comfort with minimal energy — continuously learning and improving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="cta-inner">
+      <h2 class="cta-headline">
+        Environmental Decisions,<br/>
+        <span class="accent-blue">Reimagined.</span>
+      </h2>
+      <p class="cta-body">Experience the first AI that truly negotiates your comfort.</p>
+      <button class="btn-primary btn-large" onclick="openDashboard()">Open Live Dashboard →</button>
+    </div>
+  </section>
+
+</div><!-- /landing-page -->
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  DASHBOARD APP                                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="dashboard-app" class="hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="nav-logo-icon small">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0A84FF" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#0A84FF"/></svg>
+      </div>
+      <div>
+        <div class="logo-title small">MICRO-CLIMATE</div>
+        <div class="logo-sub small">NEGOTIATOR</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="sidebar-item active" data-tab="overview" onclick="switchTab('overview', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        Overview
+      </button>
+      <button class="sidebar-item" data-tab="assistant" onclick="switchTab('assistant', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        AI Assistant
+      </button>
+      <button class="sidebar-item" data-tab="analytics" onclick="switchTab('analytics', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Analytics
+      </button>
+      <button class="sidebar-item" data-tab="logs" onclick="switchTab('logs', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.5"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Decision Logs
+      </button>
+      <button class="sidebar-item" data-tab="devices" onclick="switchTab('devices', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Devices
+      </button>
+      <button class="sidebar-item" data-tab="settings" onclick="switchTab('settings', this)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.5"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-theme-toggle">
+        <button class="theme-btn active" title="Sun">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="theme-btn" title="Moon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="theme-btn" title="Notifications">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar">AM</div>
+        <div class="user-info">
+          <div class="user-name">Arjun Mehta</div>
+          <div class="user-role">Active Profile</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- BACK TO LANDING -->
+    <button class="back-btn" onclick="backToLanding()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polyline points="15 18 9 12 15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back
+    </button>
+
+    <!-- ── OVERVIEW TAB ── -->
+    <div class="tab-panel active" id="tab-overview">
+      <!-- Header -->
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Overview</h1>
+          <p class="panel-subtitle">Real-time environmental summary and AI insights</p>
+        </div>
+        <div class="panel-header-right">
+          <div class="live-time" id="live-time"></div>
+          <button class="notif-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="notif-badge">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div class="status-banner">
+        <div class="status-section">
+          <div class="status-label">AI System Status</div>
+          <div class="status-pill green">
+            <span class="status-dot green small pulse-dot"></span>
+            Operational
+          </div>
+          <div class="status-sublabel">All systems running smoothly</div>
+        </div>
+        <div class="status-divider"></div>
+        <div class="status-section grow">
+          <div class="status-label">Current Decision</div>
+          <div class="current-decision" id="current-decision">No active cooling required.</div>
+          <div class="status-sublabel" id="decision-reason">Conditions are within your preferred comfort range.</div>
+        </div>
+        <div class="decision-check" id="decision-check">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#30D158" fill-opacity="0.15"/><path d="M8 12l3 3 5-5" stroke="#30D158" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Metric Cards -->
+      <div class="metric-grid">
+        <!-- Temperature -->
+        <div class="metric-card" id="card-temp">
+          <div class="metric-card-header">
+            <div class="metric-icon red">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" stroke="#FF3B30" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="metric-label">Temperature</span>
+            <button class="metric-more">⋯</button>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value" id="temp-value">28.4</span>
+            <span class="metric-unit">°C</span>
+          </div>
+          <div class="metric-delta red" id="temp-delta">↑ 0.6°C from yesterday</div>
+          <canvas class="sparkline" id="sparkline-temp" width="160" height="40"></canvas>
+        </div>
+
+        <!-- Humidity -->
+        <div class="metric-card" id="card-hum">
+          <div class="metric-card-header">
+            <div class="metric-icon blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke="#0A84FF" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="metric-label">Humidity</span>
+            <button class="metric-more">⋯</button>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value" id="hum-value">61</span>
+            <span class="metric-unit">%</span>
+          </div>
+          <div class="metric-delta blue" id="hum-delta">↑ 4% from yesterday</div>
+          <canvas class="sparkline" id="sparkline-hum" width="160" height="40"></canvas>
+        </div>
+
+        <!-- Light Level -->
+        <div class="metric-card" id="card-light">
+          <div class="metric-card-header">
+            <div class="metric-icon orange">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="#FF9F0A" stroke-width="1.5"/><line x1="12" y1="1" x2="12" y2="3" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="21" x2="12" y2="23" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="12" x2="3" y2="12" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="12" x2="23" y2="12" stroke="#FF9F0A" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="metric-label">Light Level</span>
+            <button class="metric-more">⋯</button>
+          </div>
+          <div class="metric-value-row">
+            <span class="metric-value" id="light-value">320</span>
+            <span class="metric-unit">lux</span>
+          </div>
+          <div class="metric-delta orange" id="light-delta">↑ 12% from yesterday</div>
+          <canvas class="sparkline" id="sparkline-light" width="160" height="40"></canvas>
+        </div>
+
+        <!-- Comfort Score circular -->
+        <div class="metric-card comfort-metric-card" id="card-comfort">
+          <div class="metric-card-header">
+            <div class="metric-icon pink">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#FF2D55" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="metric-label">Comfort Score</span>
+          </div>
+          <div class="comfort-center">
+            <svg class="comfort-donut" viewBox="0 0 100 100" width="100" height="100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#E5E5EA" stroke-width="7"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#30D158" stroke-width="7"
+                stroke-dasharray="263.9" stroke-dashoffset="47.5"
+                stroke-linecap="round" transform="rotate(-90 50 50)"
+                id="comfort-donut-arc"/>
+              <text x="50" y="46" text-anchor="middle" class="donut-num" id="donut-num">82</text>
+              <text x="50" y="58" text-anchor="middle" class="donut-sub">/100</text>
+            </svg>
+            <div class="comfort-status-label" id="comfort-status-label">Optimal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Devices Status -->
+      <div class="section-header-row">
+        <h2 class="section-heading">Devices Status</h2>
+      </div>
+      <div class="devices-grid">
+        <div class="device-card" id="dev-fan">
+          <div class="device-icon blue-bg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 12c1.5-3 4-4 6-3s2.5 4 0 5-5 0-6-2z" stroke="#0A84FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12c-1.5-3-4-4-6-3S3.5 13 6 14s5 0 6-2z" stroke="#0A84FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12c3 1.5 4 4 3 6s-4 2.5-5 0 0-5 2-6z" stroke="#0A84FF" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12c3-1.5 4-4 3-6s-4-2.5-5 0 0 5 2 6z" stroke="#0A84FF" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#0A84FF"/></svg>
+          </div>
+          <div class="device-info">
+            <div class="device-name">Ceiling Fan</div>
+            <div class="device-mode">Auto · <span class="device-active green-text">Active</span></div>
+            <div class="device-detail">Speed: 2 / 5</div>
+          </div>
+          <div class="device-toggle active" onclick="toggleDevice(this)"></div>
+        </div>
+
+        <div class="device-card" id="dev-vent">
+          <div class="device-icon gray-bg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#6E6E73" stroke-width="1.5"/><line x1="3" y1="9" x2="21" y2="9" stroke="#6E6E73" stroke-width="1.5"/><line x1="3" y1="15" x2="21" y2="15" stroke="#6E6E73" stroke-width="1.5"/><line x1="9" y1="3" x2="9" y2="21" stroke="#6E6E73" stroke-width="1.5"/></svg>
+          </div>
+          <div class="device-info">
+            <div class="device-name">Window Vent</div>
+            <div class="device-mode">Auto · <span class="device-active orange-text">Closed</span></div>
+            <div class="device-detail device-badge good">Good</div>
+          </div>
+          <div class="device-toggle" onclick="toggleDevice(this)"></div>
+        </div>
+
+        <div class="device-card" id="dev-exhaust">
+          <div class="device-icon gray-bg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#6E6E73" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="device-info">
+            <div class="device-name">Exhaust Fan</div>
+            <div class="device-mode">Auto · <span class="device-active gray-text">Inactive</span></div>
+            <div class="device-detail">Idle</div>
+          </div>
+          <div class="device-toggle" onclick="toggleDevice(this)"></div>
+        </div>
+
+        <div class="device-card" id="dev-relay">
+          <div class="device-icon green-bg">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#30D158" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#30D158" stroke-width="1.5"/></svg>
+          </div>
+          <div class="device-info">
+            <div class="device-name">Relay Status</div>
+            <div class="device-mode">
+              <span class="device-badge good">Normal</span>
+            </div>
+            <div class="device-detail">All relays functional</div>
+          </div>
+          <div class="device-toggle active" onclick="toggleDevice(this)"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: AI Insight + Quick Actions -->
+      <div class="bottom-row">
+
+        <!-- AI Insight -->
+        <div class="insight-card">
+          <div class="insight-left">
+            <h3 class="insight-title">AI Insight</h3>
+            <p class="insight-body" id="insight-body">
+              Humidity has increased slightly over the last 20 minutes, but temperature remains stable. No active cooling is required. Opening window ventilation in the evening could improve comfort naturally.
+            </p>
+            <div class="confidence-row">
+              <span class="conf-label">Confidence</span>
+              <div class="conf-bar-wrap">
+                <div class="conf-bar" id="conf-bar" style="width:89%"></div>
+              </div>
+              <span class="conf-pct" id="conf-pct">89%</span>
+            </div>
+          </div>
+          <div class="insight-brain">
+            <img src="assets/ai_brain.png" alt="AI Brain" class="brain-img" id="brain-img"/>
+            <div class="brain-placeholder" id="brain-placeholder">
+              <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="45" fill="rgba(10,132,255,0.08)" stroke="rgba(10,132,255,0.2)" stroke-width="1"/>
+                <circle cx="50" cy="50" r="30" fill="rgba(94,92,230,0.1)" stroke="rgba(94,92,230,0.25)" stroke-width="1"/>
+                <circle cx="50" cy="50" r="15" fill="rgba(10,132,255,0.15)" stroke="rgba(10,132,255,0.4)" stroke-width="1.5"/>
+                <g class="brain-nodes">
+                  <circle cx="50" cy="20" r="3" fill="#0A84FF" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/></circle>
+                  <circle cx="75" cy="37" r="2.5" fill="#5E5CE6" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/></circle>
+                  <circle cx="75" cy="63" r="3" fill="#0A84FF" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite"/></circle>
+                  <circle cx="50" cy="80" r="2.5" fill="#5E5CE6" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.2s" repeatCount="indefinite"/></circle>
+                  <circle cx="25" cy="63" r="3" fill="#0A84FF" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="1.6s" repeatCount="indefinite"/></circle>
+                  <circle cx="25" cy="37" r="2.5" fill="#5E5CE6" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/></circle>
+                </g>
+                <line x1="50" y1="20" x2="75" y2="37" stroke="rgba(10,132,255,0.3)" stroke-width="1"/>
+                <line x1="75" y1="37" x2="75" y2="63" stroke="rgba(94,92,230,0.3)" stroke-width="1"/>
+                <line x1="75" y1="63" x2="50" y2="80" stroke="rgba(10,132,255,0.3)" stroke-width="1"/>
+                <line x1="50" y1="80" x2="25" y2="63" stroke="rgba(94,92,230,0.3)" stroke-width="1"/>
+                <line x1="25" y1="63" x2="25" y2="37" stroke="rgba(10,132,255,0.3)" stroke-width="1"/>
+                <line x1="25" y1="37" x2="50" y2="20" stroke="rgba(94,92,230,0.3)" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions-card">
+          <h3 class="insight-title">Quick Actions</h3>
+          <div class="quick-actions-list">
+            <button class="quick-action" id="qa-ventilation" onclick="quickAction('ventilation', this)">
+              <div class="qa-icon blue-bg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke="#0A84FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="qa-info">
+                <div class="qa-title">Boost Ventilation</div>
+                <div class="qa-desc">Increase airflow for 15 minutes</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="quick-action" id="qa-cooling" onclick="quickAction('cooling', this)">
+              <div class="qa-icon blue-bg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" stroke="#5E5CE6" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="qa-info">
+                <div class="qa-title">Activate Cooling</div>
+                <div class="qa-desc">Turn on fan or AC manually</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="quick-action" id="qa-ask" onclick="switchTab('assistant', document.querySelector('[data-tab=assistant]'))">
+              <div class="qa-icon purple-bg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#5E5CE6" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="qa-info">
+                <div class="qa-title">Ask AI Assistant</div>
+                <div class="qa-desc">Get explanation or recommendations</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polyline points="9 18 15 12 9 6" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Environmental Trend Chart -->
+      <div class="trend-card">
+        <div class="trend-header">
+          <h3 class="insight-title">Environmental Trend</h3>
+          <div class="trend-range-selector">
+            <button class="range-btn active" onclick="setRange('24h', this)">Last 24 Hours</button>
+            <button class="range-btn" onclick="setRange('7d', this)">7 Days</button>
+            <button class="range-btn" onclick="setRange('30d', this)">30 Days</button>
+          </div>
+        </div>
+        <div class="trend-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#FF3B30"></span>Temperature (°C)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#0A84FF"></span>Humidity (%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#30D158"></span>Comfort Score</span>
+        </div>
+        <canvas id="trend-chart" height="90"></canvas>
+      </div>
+    </div><!-- /tab-overview -->
+
+
+    <!-- ── AI ASSISTANT TAB ── -->
+    <div class="tab-panel" id="tab-assistant">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">AI Assistant</h1>
+          <p class="panel-subtitle">Ask anything about your environment</p>
+        </div>
+        <div class="ai-model-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#5E5CE6" stroke-width="1.5"/><path d="M12 8v4l3 3" stroke="#5E5CE6" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Gemma AI · Active
+        </div>
+      </div>
+
+      <div class="chat-area" id="chat-area">
+        <!-- Welcome message -->
+        <div class="chat-msg ai-msg">
+          <div class="ai-avatar">AI</div>
+          <div class="msg-bubble">
+            <p>Hello! I'm your Micro-Climate AI Assistant. I have full visibility into your current environment — temperature, humidity, light levels, and comfort patterns.</p>
+            <p>How can I help you today?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="suggestions-row" id="suggestions-row">
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">Why is it humid today?</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">Optimize for sleep</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">How much energy did I save?</button>
+        <button class="suggestion-chip" onclick="sendSuggestion(this)">What's my comfort score?</button>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input-wrap">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Ask AI Assistant..." onkeydown="handleChatKey(event)"/>
+        <button class="chat-send-btn" id="chat-send" onclick="sendChat()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="22" y1="2" x2="11" y2="13" stroke="white" stroke-width="2" stroke-linecap="round"/><polygon points="22 2 15 22 11 13 2 9 22 2" fill="white"/></svg>
+        </button>
+      </div>
+    </div><!-- /tab-assistant -->
+
+
+    <!-- ── ANALYTICS TAB ── -->
+    <div class="tab-panel" id="tab-analytics">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Analytics</h1>
+          <p class="panel-subtitle">Comparative insights and environmental trends</p>
+        </div>
+        <div class="range-group">
+          <button class="range-btn active" id="ar-24h" onclick="setAnalyticsRange('24h', this)">24 Hours</button>
+          <button class="range-btn" id="ar-7d" onclick="setAnalyticsRange('7d', this)">7 Days</button>
+          <button class="range-btn" id="ar-30d" onclick="setAnalyticsRange('30d', this)">30 Days</button>
+        </div>
+      </div>
+
+      <div class="analytics-charts">
+        <div class="chart-card wide">
+          <div class="chart-card-header">
+            <h3>Temperature & Humidity</h3>
+            <div class="chart-legend-inline">
+              <span><span class="legend-dot" style="background:#FF3B30"></span>Temperature</span>
+              <span><span class="legend-dot" style="background:#0A84FF"></span>Humidity</span>
+            </div>
+          </div>
+          <canvas id="analytics-chart-1" height="120"></canvas>
+        </div>
+
+        <div class="chart-card wide">
+          <div class="chart-card-header">
+            <h3>Comfort Score Over Time</h3>
+          </div>
+          <canvas id="analytics-chart-2" height="120"></canvas>
+        </div>
+
+        <div class="analytics-stats-row">
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" stroke="#FF9F0A" stroke-width="1.5"/></svg>
+            </div>
+            <div class="stat-label">Avg Temperature</div>
+            <div class="stat-value" id="stat-avgtemp">27.8°C</div>
+            <div class="stat-delta positive">↓ 0.8°C vs prev period</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke="#0A84FF" stroke-width="1.5"/></svg>
+            </div>
+            <div class="stat-label">Avg Humidity</div>
+            <div class="stat-value" id="stat-avghum">59%</div>
+            <div class="stat-delta positive">↓ 2% vs prev period</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#30D158" stroke-width="1.5"/></svg>
+            </div>
+            <div class="stat-label">Avg Comfort Score</div>
+            <div class="stat-value" id="stat-avgcomfort">84/100</div>
+            <div class="stat-delta positive">↑ 3 pts vs prev period</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#30D158" stroke-width="1.5"/></svg>
+            </div>
+            <div class="stat-label">Energy Saved</div>
+            <div class="stat-value" id="stat-energy">8.4 kWh</div>
+            <div class="stat-delta positive">↑ 18% vs prev period</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-analytics -->
+
+
+    <!-- ── DECISION LOGS TAB ── -->
+    <div class="tab-panel" id="tab-logs">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Decision Logs</h1>
+          <p class="panel-subtitle">Full timeline of AI decisions with reasoning</p>
+        </div>
+        <div class="log-filter-group">
+          <button class="range-btn active" onclick="filterLogs('all', this)">All</button>
+          <button class="range-btn" onclick="filterLogs('action', this)">Actions</button>
+          <button class="range-btn" onclick="filterLogs('deferred', this)">Deferred</button>
+        </div>
+      </div>
+
+      <div class="log-timeline" id="log-timeline">
+        <!-- Populated by JS -->
+      </div>
+    </div><!-- /tab-logs -->
+
+
+    <!-- ── DEVICES TAB ── -->
+    <div class="tab-panel" id="tab-devices">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Devices</h1>
+          <p class="panel-subtitle">Manage and monitor all connected devices</p>
+        </div>
+        <div class="device-count-badge">4 devices connected</div>
+      </div>
+
+      <div class="devices-detail-grid">
+        <div class="device-detail-card" id="detail-fan">
+          <div class="dd-header">
+            <div class="device-icon blue-bg large">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 12c1.5-3 4-4 6-3s2.5 4 0 5-5 0-6-2z" stroke="#0A84FF" stroke-width="1.5"/><path d="M12 12c-1.5-3-4-4-6-3S3.5 13 6 14s5 0 6-2z" stroke="#0A84FF" stroke-width="1.5"/><path d="M12 12c3 1.5 4 4 3 6s-4 2.5-5 0 0-5 2-6z" stroke="#0A84FF" stroke-width="1.5"/><path d="M12 12c3-1.5 4-4 3-6s-4-2.5-5 0 0 5 2 6z" stroke="#0A84FF" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="#0A84FF"/></svg>
+            </div>
+            <div>
+              <div class="dd-name">Ceiling Fan</div>
+              <div class="dd-location">Living Room · Zone A</div>
+            </div>
+            <div class="device-toggle active large" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="dd-stats">
+            <div class="dd-stat"><span class="dd-stat-label">Mode</span><span class="dd-stat-val">Auto</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Speed</span><span class="dd-stat-val">2 / 5</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Power</span><span class="dd-stat-val">34W</span></div>
+          </div>
+          <div class="speed-control">
+            <span class="speed-label">Fan Speed</span>
+            <div class="speed-slider-wrap">
+              <input type="range" class="speed-slider" min="1" max="5" value="2" id="fan-speed-slider" oninput="updateFanSpeed(this.value)"/>
+              <div class="speed-marks">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="device-detail-card" id="detail-vent">
+          <div class="dd-header">
+            <div class="device-icon gray-bg large">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#6E6E73" stroke-width="1.5"/><line x1="3" y1="9" x2="21" y2="9" stroke="#6E6E73" stroke-width="1.5"/><line x1="3" y1="15" x2="21" y2="15" stroke="#6E6E73" stroke-width="1.5"/><line x1="9" y1="3" x2="9" y2="21" stroke="#6E6E73" stroke-width="1.5"/></svg>
+            </div>
+            <div>
+              <div class="dd-name">Window Vent</div>
+              <div class="dd-location">Bedroom · Zone B</div>
+            </div>
+            <div class="device-toggle large" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="dd-stats">
+            <div class="dd-stat"><span class="dd-stat-label">Mode</span><span class="dd-stat-val">Auto</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Status</span><span class="dd-stat-val orange-text">Closed</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Air Quality</span><span class="dd-stat-val green-text">Good</span></div>
+          </div>
+        </div>
+
+        <div class="device-detail-card" id="detail-exhaust">
+          <div class="dd-header">
+            <div class="device-icon gray-bg large">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#6E6E73" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <div class="dd-name">Exhaust Fan</div>
+              <div class="dd-location">Kitchen · Zone C</div>
+            </div>
+            <div class="device-toggle large" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="dd-stats">
+            <div class="dd-stat"><span class="dd-stat-label">Mode</span><span class="dd-stat-val">Auto</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Status</span><span class="dd-stat-val gray-text">Idle</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Power</span><span class="dd-stat-val">0W</span></div>
+          </div>
+        </div>
+
+        <div class="device-detail-card" id="detail-relay">
+          <div class="dd-header">
+            <div class="device-icon green-bg large">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#30D158" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#30D158" stroke-width="1.5"/></svg>
+            </div>
+            <div>
+              <div class="dd-name">Relay Control</div>
+              <div class="dd-location">Main Panel · Zone A</div>
+            </div>
+            <div class="device-toggle active large" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="dd-stats">
+            <div class="dd-stat"><span class="dd-stat-label">Status</span><span class="dd-stat-val green-text">Normal</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Relays</span><span class="dd-stat-val">4 / 4 OK</span></div>
+            <div class="dd-stat"><span class="dd-stat-label">Uptime</span><span class="dd-stat-val">14d 6h</span></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-devices -->
+
+
+    <!-- ── SETTINGS TAB ── -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Settings</h1>
+          <p class="panel-subtitle">Configure your comfort preferences and AI behavior</p>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-section">
+          <h3 class="settings-section-title">Comfort Preferences</h3>
+          <div class="settings-row">
+            <div><div class="settings-label">Temperature Range</div><div class="settings-sub">Target comfort zone</div></div>
+            <div class="settings-control">
+              <span class="range-display">22°C – 26°C</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Humidity Range</div><div class="settings-sub">Ideal humidity window</div></div>
+            <div class="settings-control">
+              <span class="range-display">40% – 65%</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Comfort Priority</div><div class="settings-sub">Balance comfort vs energy</div></div>
+            <div class="settings-control">
+              <div class="segment-ctrl">
+                <button class="seg-btn active">Balanced</button>
+                <button class="seg-btn">Comfort</button>
+                <button class="seg-btn">Energy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">AI Behavior</h3>
+          <div class="settings-row">
+            <div><div class="settings-label">Autonomous Mode</div><div class="settings-sub">Allow AI to act without confirmation</div></div>
+            <div class="device-toggle active" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Learning Mode</div><div class="settings-sub">AI learns from your feedback</div></div>
+            <div class="device-toggle active" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Energy Saving</div><div class="settings-sub">Optimize for lower power usage</div></div>
+            <div class="device-toggle" onclick="toggleDevice(this)"></div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">Notifications</h3>
+          <div class="settings-row">
+            <div><div class="settings-label">AI Decisions</div><div class="settings-sub">Notify when AI takes action</div></div>
+            <div class="device-toggle active" onclick="toggleDevice(this)"></div>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Anomaly Alerts</div><div class="settings-sub">Alert on unusual readings</div></div>
+            <div class="device-toggle active" onclick="toggleDevice(this)"></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tab-settings -->
+
+  </main>
+</div><!-- /dashboard-app -->
+
+<script src="app.js"></script>
+</body>
+</html>
